@@ -14,6 +14,8 @@ import jobRoutes       from './routes/v1/jobs.js';
 import resumeRoutes    from './routes/v1/resumes.js';
 import shortlistRoutes from './routes/v1/shortlist.js';
 import chatRoutes      from './routes/v1/chat.js';
+import analyticsRoutes from './routes/v1/analytics.js';
+
 
 // ─── Connect to MongoDB ───────────────────────────────────────────────────────
 await connectDB();
@@ -55,6 +57,7 @@ app.use('/api/v1/jobs',      jobRoutes);
 app.use('/api/v1/resumes',   resumeRoutes);
 app.use('/api/v1/shortlist', shortlistRoutes);
 app.use('/api/v1/chat',      chatRoutes);
+app.use('/api/v1/analytics', analyticsRoutes);
 
 // ─── Health Check ────────────────────────────────────────────────────────────
 app.get('/health', (_req, res) => res.json({
